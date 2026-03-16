@@ -1,9 +1,13 @@
-import { computed, effect, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import { Decoder } from './services/decoder';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TextContainer {
+
+  decoder = inject(Decoder);
+
   _text = signal<string>('');
   _parsedText = computed(() => this.parse(this._text()));
 
@@ -20,7 +24,7 @@ export class TextContainer {
   }
 
   private parse(text: string): string {
-    console.log('diddy')
-    return text;
+    // console.log('diddy')
+    return this.decoder.parseInputString(text);
   }
 }
