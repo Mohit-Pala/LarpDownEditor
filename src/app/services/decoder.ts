@@ -61,6 +61,23 @@ export class Decoder {
     // remove #s and the space
     segment = segment.slice(level + 1);
 
-    return "<h" + level + ">" + segment + "</h" + level + ">";
+    return "<h" + level + " class='" + this.getTailwindHSizes(level).join(' ') + "'>" + segment + "</h" + level + ">";
+  }
+
+  public getTailwindHSizes(level: number): string[] {
+    switch (level) {
+      case 1:
+        return ['text-4xl', 'font-bold'];
+      case 2:
+        return ['text-2xl', 'font-bold'];
+      case 3:
+        return ['text-xl', 'font-bold'];
+      case 5:
+        return ['text-sm', 'font-bold'];
+      case 6:
+        return ['text-xs', 'font-bold'];
+      default:
+        return ['text-base', 'font-bold'];
+    }
   }
 }
